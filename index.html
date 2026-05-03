@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Eyesight Optic - Toko optik terpercaya dengan koleksi kacamata premium dan layanan profesional">
+    <title>Eyesight Optic - Toko Kacamata Premium Indonesia</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <!-- SVG Logo - Glasses Icon -->
+                <svg viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#2563EB" />
+                            <stop offset="100%" style="stop-color:#0EA5E9" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Left Lens -->
+                    <ellipse cx="25" cy="30" rx="20" ry="18" stroke="url(#logoGradient)" stroke-width="4"
+                        fill="rgba(37,99,235,0.1)" />
+                    <!-- Right Lens -->
+                    <ellipse cx="75" cy="30" rx="20" ry="18" stroke="url(#logoGradient)" stroke-width="4"
+                        fill="rgba(37,99,235,0.1)" />
+                    <!-- Bridge -->
+                    <path d="M45 30 Q50 25 55 30" stroke="url(#logoGradient)" stroke-width="3" fill="none" />
+                    <!-- Left Temple -->
+                    <path d="M5 25 L0 15" stroke="url(#logoGradient)" stroke-width="3" stroke-linecap="round" />
+                    <!-- Right Temple -->
+                    <path d="M95 25 L100 15" stroke="url(#logoGradient)" stroke-width="3" stroke-linecap="round" />
+                </svg>
+                <span class="logo-text">Eyesight Optic</span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Beranda</a></li>
+                <li><a href="shop.html" class="nav-link">Produk</a></li>
+                <li><a href="layanan.html" class="nav-link">Layanan</a></li>
+                <li><a href="tentang.html" class="nav-link">Tentang</a></li>
+                <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li><a href="kontak.html" class="nav-link">Kontak</a></li>
+                <li class="nav-cta"><a href="shop.html" class="btn btn-primary">Belanja Sekarang</a></li>
+            </ul>
+
+            <button class="hamburger" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="hero-badge">
+                    <i class="fas fa-star"></i> Toko Optik Terpercaya #1
+                </span>
+                <h1>Lihat Dunia dengan <span>Kejelasan</span> dan Gaya</h1>
+                <p>Temukan koleksi kacamata premium kami dengan kualitas lensa terbaik dan frame trendy. Dapatkan
+                    penglihatan sempurna dengan harga terjangkau.</p>
+                <div class="hero-buttons">
+                    <a href="shop.html" class="btn btn-primary">
+                        <i class="fas fa-shopping-bag"></i> Lihat Koleksi
+                    </a>
+                    <a href="layanan.html" class="btn btn-secondary">
+                        <i class="fas fa-calendar-check"></i> Booking Pemeriksaan
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="15000">0</h3>
+                        <p>Pelanggan Puas</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="500">0</h3>
+                        <p>Produk Premium</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="10">0</h3>
+                        <p>Tahun Pengalaman</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="hero-image-main">
+                    <img src=""
+                        alt="Eyesight Optic Collection">
+                    <div class="hero-image-overlay">
+                        <svg viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="25" cy="30" rx="20" ry="18" stroke="white" stroke-width="2" fill="none" />
+                            <ellipse cx="75" cy="30" rx="20" ry="18" stroke="white" stroke-width="2" fill="none" />
+                            <path d="M45 30 Q50 25 55 30" stroke="white" stroke-width="2" fill="none" />
+                        </svg>
+                        <p>Eyesight Optic</p>
+                    </div>
+                </div>
+
+                <div class="hero-floating-card card-2">
+                    <div class="icon green">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <div class="text">
+                        <h4>Pengiriman Gratis</h4>
+                        <p>Seluruh Indonesia</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features section">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll fade-up stagger-1">
+                    <div class="feature-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h4>Pemeriksaan Mata</h4>
+                    <p>Pemeriksaan gratis dengan alat modern dan optometris berpengalaman</p>
+                </div>
+
+                <div class="feature-card animate-on-scroll fade-up stagger-2">
+                    <div class="feature-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h4>Produk Premium</h4>
+                    <p>Koleksi kacamata dari brand ternama dengan kualitas terjamin</p>
+                </div>
+
+                <div class="feature-card animate-on-scroll fade-up stagger-3">
+                    <div class="feature-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h4>Layanan Lengkap</h4>
+                    <p>Dari konsultasi hingga perbaikan, semua dalam satu tempat</p>
+                </div>
+
+                <div class="feature-card animate-on-scroll fade-up stagger-4">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4>Garansi Resmi</h4>
+                    <p>Garansi frame dan lensa hingga 1 tahun untuk ketenangan Anda</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products section">
+        <div class="container">
+            <div class="section-header animate-on-scroll fade-up">
+                <h2>Produk Unggulan</h2>
+                <p>Koleksi kacamata terlaris pilihan pelanggan kami dengan kualitas terjamin</p>
+            </div>
+
+            <div class="products-filter animate-on-scroll fade-up">
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="frame">Frame</button>
+                <button class="filter-btn" data-filter="sunglasses">Sunglasses</button>
+                <button class="filter-btn" data-filter="pria">Pria</button>
+                <button class="filter-btn" data-filter="wanita">Wanita</button>
+            </div>
+
+            <div class="products-grid">
+                <!-- Products will be rendered by JavaScript -->
+            </div>
+
+            <div class="text-center mt-4 animate-on-scroll fade-up">
+                <a href="shop.html" class="btn btn-primary">
+                    Lihat Semua Produk <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services section">
+        <div class="container">
+            <div class="section-header animate-on-scroll fade-up">
+                <h2>Layanan Kami</h2>
+                <p>Layanan profesional untuk kesehatan dan gaya mata Anda</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card animate-on-scroll fade-up stagger-1">
+                    <div class="service-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h4>Pemeriksaan Mata</h4>
+                    <p>Pemeriksaan kesehatan mata lengkap dengan alat modern dan optometris berpengalaman.</p>
+                    <a href="layanan.html" class="service-link">
+                        Selengkapnya <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="service-card animate-on-scroll fade-up stagger-2">
+                    <div class="service-icon">
+                        <i class="fas fa-glasses"></i>
+                    </div>
+                    <h4>Konsultasi Style</h4>
+                    <p>Konsultasi personal untuk memilih frame yang sesuai dengan bentuk wajah dan gaya Anda.</p>
+                    <a href="layanan.html" class="service-link">
+                        Selengkapnya <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="service-card animate-on-scroll fade-up stagger-3">
+                    <div class="service-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <h4>Pembuatan Lensa</h4>
+                    <p>Pembuatan lensa custom sesuai resep dokter dengan teknologi digitally surfaced.</p>
+                    <a href="layanan.html" class="service-link">
+                        Selengkapnya <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials section">
+        <div class="container">
+            <div class="section-header animate-on-scroll fade-up">
+                <h2>Apa Kata Pelanggan</h2>
+                <p>Testimoni nyata dari pelanggan setia Eyesight Optic</p>
+            </div>
+
+            <div class="testimonials-slider">
+                <!-- Penting: Class testimonials-track harus ada -->
+                <div class="testimonials-track"
+                    style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center;">
+
+                    <!-- Testimoni 1 -->
+                    <div class="testimonial-card animate-on-scroll fade-up" style="flex: 0 0 350px; max-width: 350px;">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <div class="testimonial-content">
+                            <p>"Pelayanan sangat memuaskan! Kacamata yang saya beli sangat nyaman dan stylenya cocok
+                                dengan wajah saya. Terima kasih Eyesight Optic!"</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop"
+                                    alt="Rina Kusuma">
+                            </div>
+                            <div class="author-info">
+                                <h5>Rina Kusuma</h5>
+                                <span>Pelanggan Setia</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimoni 2 -->
+                    <div class="testimonial-card animate-on-scroll fade-up" style="flex: 0 0 350px; max-width: 350px;">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <div class="testimonial-content">
+                            <p>"Proses pemeriksaan mata sangat profesional. Dr. Ahmad sangat detail dalam menjelaskan
+                                kondisi mata saya. Recommended!"</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop"
+                                    alt="Andi Pratama">
+                            </div>
+                            <div class="author-info">
+                                <h5>Andi Pratama</h5>
+                                <span>Pengusaha</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimoni 3 -->
+                    <div class="testimonial-card animate-on-scroll fade-up" style="flex: 0 0 350px; max-width: 350px;">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <div class="testimonial-content">
+                            <p>"Sudah 3 tahun beli kacamata di Eyesight Optic. Kualitas selalu terjaga dan harganya sangat
+                                reasonable untuk kualitas premium."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <img src="https://images.unsplash.com/photo-1544005313-94ddf02805df?w=100&h=100&fit=crop"
+                                    alt="Dewi Anggraini">
+                            </div>
+                            <div class="author-info">
+                                <h5>Dewi Anggraini</h5>
+                                <span>Dokter</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta section">
+        <div class="container">
+            <div class="cta-content animate-on-scroll scale">
+                <h2>Siap Menemukan Kacamata Impian?</h2>
+                <p>Kunjungi toko kami atau booking pemeriksaan mata gratis sekarang. Tim profesional kami siap membantu
+                    Anda.</p>
+                <div class="cta-buttons">
+                    <a href="layanan.html" class="btn btn-primary">
+                        <i class="fas fa-calendar-check"></i> Booking Sekarang
+                    </a>
+                    <a href="kontak.html" class="btn btn-secondary" style="border-color: white; color: white;">
+                        <i class="fas fa-phone"></i> Hubungi Kami
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <svg viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="logoGradientFooter" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#60A5FA" />
+                                    <stop offset="100%" style="stop-color:#34D399" />
+                                </linearGradient>
+                            </defs>
+                            <ellipse cx="25" cy="30" rx="20" ry="18" stroke="url(#logoGradientFooter)" stroke-width="4"
+                                fill="rgba(96,165,250,0.1)" />
+                            <ellipse cx="75" cy="30" rx="20" ry="18" stroke="url(#logoGradientFooter)" stroke-width="4"
+                                fill="rgba(96,165,250,0.1)" />
+                            <path d="M45 30 Q50 25 55 30" stroke="url(#logoGradientFooter)" stroke-width="3"
+                                fill="none" />
+                            <path d="M5 25 L0 15" stroke="url(#logoGradientFooter)" stroke-width="3"
+                                stroke-linecap="round" />
+                            <path d="M95 25 L100 15" stroke="url(#logoGradientFooter)" stroke-width="3"
+                                stroke-linecap="round" />
+                        </svg>
+                        <span class="logo-text">Eyesight Optic</span>
+                    </a>
+                    <p>Toko optik terpercaya dengan koleksi kacamata premium dan layanan profesional untuk kesehatan
+                        mata Anda.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Menu</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="shop.html">Produk</a></li>
+                        <li><a href="layanan.html">Layanan</a></li>
+                        <li><a href="tentang.html">Tentang Kami</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Kategori</h4>
+                    <ul class="footer-links">
+                        <li><a href="shop.html">Frame Kacamata</a></li>
+                        <li><a href="shop.html">Sunglasses</a></li>
+                        <li><a href="shop.html">Lensa Kontak</a></li>
+                        <li><a href="shop.html">Aksesoris</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Kontak</h4>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Jl. Sudirman No. 123, Jakarta Pusat, Indonesia 10220</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+62 21 1234 5678</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@eyesightoptic.co.id</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>Senin - Sabtu: 09:00 - 21:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Eyesight Optic. Semua hak dilindungi undang-undang.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-cc-visa"></i></a>
+                    <a href="#"><i class="fab fa-cc-mastercard"></i></a>
+                    <a href="#"><i class="fab fa-cc-paypal"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>

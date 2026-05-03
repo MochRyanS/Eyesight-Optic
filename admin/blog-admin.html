@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kelola Blog Admin Eyesight Optic">
+    <title>Kelola Blog - Admin Eyesight Optic</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="sidebar">
+        <div class="admin-logo">
+            <svg viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#2563EB" />
+                        <stop offset="100%" style="stop-color:#0EA5E9" />
+                    </linearGradient>
+                </defs>
+                <ellipse cx="25" cy="30" rx="20" ry="18" stroke="url(#logoGradient)" stroke-width="4"
+                    fill="rgba(37,99,235,0.1)" />
+                <ellipse cx="75" cy="30" rx="20" ry="18" stroke="url(#logoGradient)" stroke-width="4"
+                    fill="rgba(37,99,235,0.1)" />
+                <path d="M45 30 Q50 25 55 30" stroke="url(#logoGradient)" stroke-width="3" fill="none" />
+            </svg>
+            <span
+                style="font-weight: 700; font-size: 1.25rem; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-text-fill-color: transparent;">Eyesight Optic</span>
+        </div>
+
+        <nav class="admin-nav">
+            <a href="dashboard.html">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="produk.html">
+                <i class="fas fa-glasses"></i>
+                <span>Produk</span>
+            </a>
+            <a href="booking.html">
+                <i class="fas fa-calendar-check"></i>
+                <span>Booking</span>
+            </a>
+            <a href="blog-admin.html" class="active">
+                <i class="fas fa-blog"></i>
+                <span>Blog</span>
+            </a>
+            <a href="../index.html">
+                <i class="fas fa-globe"></i>
+                <span>Lihat Website</span>
+            </a>
+            <a href="#" onclick="logout()" style="margin-top: auto; color: #EF4444;">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <button class="hamburger" id="menuToggle" style="position: fixed; top: 1rem; left: 1rem; z-index: 1001;">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="admin-header">
+            <div class="admin-title">
+                <h1>Kelola Blog</h1>
+                <p>Tulis dan kelola artikel blog</p>
+            </div>
+            <div class="admin-actions">
+                <button class="btn btn-primary" onclick="openModal('add')">
+                    <i class="fas fa-plus"></i> Tambah Artikel
+                </button>
+            </div>
+        </div>
+
+        <!-- Blog Posts Table -->
+        <div class="admin-table">
+            <div class="admin-table-header">
+                <h3>Daftar Artikel (6)</h3>
+                <input type="text" placeholder="Cari artikel..." class="form-control"
+                    style="width: 250px; padding: 0.5rem 1rem;">
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Gambar</th>
+                        <th>Judul</th>
+                        <th>Kategori</th>
+                        <th>Tanggal</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="blogTableBody">
+                    <!-- Blog posts will be rendered here -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Add/Edit Modal -->
+    <div class="modal-overlay" id="blogModal">
+        <div class="modal" style="max-width: 700px;">
+            <div class="modal-header">
+                <h3 id="modalTitle">Tambah Artikel</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="blogForm">
+                    <div class="form-group">
+                        <label>Judul Artikel *</label>
+                        <input type="text" id="blogTitle" class="form-control" placeholder="Judul artikel" required>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>Kategori *</label>
+                            <select id="blogCategory" class="form-control" required>
+                                <option value="Tips">Tips</option>
+                                <option value="Kesehatan">Kesehatan</option>
+                                <option value="Fashion">Fashion</option>
+                                <option value="Edukasi">Edukasi</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select id="blogStatus" class="form-control">
+                                <option value="published">Dipublikasi</option>
+                                <option value="draft">Draft</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>URL Gambar</label>
+                        <input type="url" id="blogImage" class="form-control" placeholder="https://...">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ringkasan *</label>
+                        <textarea id="blogExcerpt" class="form-control" rows="2" placeholder="Ringkasan artikel..."
+                            required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Konten *</label>
+                        <textarea id="blogContent" class="form-control" rows="6" placeholder="Tulis konten artikel..."
+                            required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Batal</button>
+                <button class="btn btn-primary" onclick="saveBlog()">
+                    <i class="fas fa-save"></i> Simpan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check login status
+        if (localStorage.getItem('adminLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        // Sample blog data
+        let blogPosts = [
+            { id: 1, title: "Tips Memilih Kacamata Sesuai Bentuk Wajah", category: "Tips", date: "2025-01-15", image: "https://images.unsplash.com/photo-1511499767150-a48a237e00c3?w=100&h=100&fit=crop", excerpt: "Pelajari cara memilih frame kacamata yang sempurna", status: "published" },
+            { id: 2, title: "Pentingnya Perlindungan UV untuk Kesehatan Mata", category: "Kesehatan", date: "2025-01-10", image: "https://images.unsplash.com/photo-1572635196237-14b3b48120ff?w=100&h=100&fit=crop", excerpt: "Pahami bahaya sinar UV", status: "published" },
+            { id: 3, title: "Tren Kacamata 2025: Style Guide", category: "Fashion", date: "2025-01-05", image: "https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?w=100&h=100&fit=crop", excerpt: "Update tren kacamata terkini", status: "published" },
+            { id: 4, title: "Cara Merawat Kacamata Agar Tahan Lama", category: "Tips", date: "2024-12-28", image: "https://images.unsplash.com/photo-1574258495973-f260df2b4217?w=100&h=100&fit=crop", excerpt: "Tips praktis membersihkan kacamata", status: "published" },
+            { id: 5, title: "Blue Light Filter: Mitos atau Fakta?", category: "Kesehatan", date: "2024-12-20", image: "https://images.unsplash.com/photo-1577803645773-f96470509666?w=100&h=100&fit=crop", excerpt: "Mengungkap kebenaran tentang kacamata anti blue light", status: "published" },
+            { id: 6, title: "Perbedaan Lensa Single Vision dan Multifocal", category: "Edukasi", date: "2024-12-15", image: "https://images.unsplash.com/photo-1591076482161-42ce6da69f67?w=100&h=100&fit=crop", excerpt: "Panduan lengkap memahami jenis-jenis lensa", status: "draft" },
+        ];
+
+        // Render blog table
+        function renderBlogPosts() {
+            const tbody = document.getElementById('blogTableBody');
+            tbody.innerHTML = blogPosts.map(post => `
+        <tr>
+          <td>
+            <img src="${post.image}" alt="${post.title}" style="width: 80px; height: 60px; object-fit: cover; border-radius: 8px;">
+          </td>
+          <td>
+            <strong>${post.title}</strong>
+            <p style="font-size: 0.8rem; color: var(--gray-400); margin: 0;">${post.excerpt}</p>
+          </td>
+          <td>${post.category}</td>
+          <td>${formatDate(post.date)}</td>
+          <td>
+            <span class="status-badge ${post.status === 'published' ? 'completed' : 'pending'}">
+              ${post.status === 'published' ? 'Dipublikasi' : 'Draft'}
+            </span>
+          </td>
+          <td>
+            <div class="table-actions">
+              <button title="Edit" onclick="openModal('edit', ${post.id})"><i class="fas fa-edit"></i></button>
+              <button title="Hapus" onclick="deleteBlog(${post.id})"><i class="fas fa-trash"></i></button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+        }
+
+        // Format date
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        // Open modal
+        function openModal(mode, blogId = null) {
+            const modal = document.getElementById('blogModal');
+            const title = document.getElementById('modalTitle');
+
+            if (mode === 'add') {
+                title.textContent = 'Tambah Artikel';
+                document.getElementById('blogForm').reset();
+                modal.dataset.mode = 'add';
+            } else {
+                title.textContent = 'Edit Artikel';
+                modal.dataset.mode = 'edit';
+                modal.dataset.blogId = blogId;
+
+                const post = blogPosts.find(p => p.id === blogId);
+                if (post) {
+                    document.getElementById('blogTitle').value = post.title;
+                    document.getElementById('blogCategory').value = post.category;
+                    document.getElementById('blogStatus').value = post.status;
+                    document.getElementById('blogImage').value = post.image;
+                    document.getElementById('blogExcerpt').value = post.excerpt;
+                }
+            }
+
+            modal.classList.add('show');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('blogModal').classList.remove('show');
+        }
+
+        // Save blog
+        function saveBlog() {
+            const modal = document.getElementById('blogModal');
+            const mode = modal.dataset.mode;
+
+            const blogData = {
+                title: document.getElementById('blogTitle').value,
+                category: document.getElementById('blogCategory').value,
+                status: document.getElementById('blogStatus').value,
+                image: document.getElementById('blogImage').value || 'https://images.unsplash.com/photo-1511499767150-a48a237e00c3?w=100&h=100&fit=crop',
+                excerpt: document.getElementById('blogExcerpt').value,
+                date: new Date().toISOString().split('T')[0]
+            };
+
+            if (mode === 'add') {
+                blogData.id = blogPosts.length + 1;
+                blogPosts.unshift(blogData);
+                showToast('success', 'Artikel berhasil ditambahkan!');
+            } else {
+                const blogId = parseInt(modal.dataset.blogId);
+                const index = blogPosts.findIndex(p => p.id === blogId);
+                if (index !== -1) {
+                    blogPosts[index] = { ...blogPosts[index], ...blogData };
+                }
+                showToast('success', 'Artikel berhasil diperbarui!');
+            }
+
+            renderBlogPosts();
+            closeModal();
+        }
+
+        // Delete blog
+        function deleteBlog(blogId) {
+            if (confirm('Apakah Anda yakin ingin menghapus artikel ini?')) {
+                blogPosts = blogPosts.filter(p => p.id !== blogId);
+                renderBlogPosts();
+                showToast('success', 'Artikel berhasil dihapus!');
+            }
+        }
+
+        // Toast notification
+        function showToast(type, message) {
+            const existingToast = document.querySelector('.toast');
+            if (existingToast) existingToast.remove();
+
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+        <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+        <span>${message}</span>
+      `;
+
+            document.body.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 100);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                menuToggle.classList.toggle('active');
+                sidebar.classList.toggle('active');
+            });
+        }
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem('adminLoggedIn');
+            localStorage.removeItem('adminEmail');
+            window.location.href = 'login.html';
+        }
+
+        // Initialize
+        renderBlogPosts();
+    </script>
+</body>
+
+</html>

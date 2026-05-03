@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kelola Booking Admin Eyesight Optic">
+    <title>Kelola Booking - Admin Eyesight Optic</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="sidebar">
+        <div class="admin-logo">
+            <svg viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#2563EB" />
+                        <stop offset="100%" style="stop-color:#0EA5E9" />
+                    </linearGradient>
+                </defs>
+                <ellipse cx="25" cy="30" rx="20" ry="18" stroke="url(#logoGradient)" stroke-width="4"
+                    fill="rgba(37,99,235,0.1)" />
+                <ellipse cx="75" cy="30" rx="20" ry="18" stroke="url(#logoGradient)" stroke-width="4"
+                    fill="rgba(37,99,235,0.1)" />
+                <path d="M45 30 Q50 25 55 30" stroke="url(#logoGradient)" stroke-width="3" fill="none" />
+            </svg>
+            <span
+                style="font-weight: 700; font-size: 1.25rem; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-text-fill-color: transparent;">Eyesight Optic</span>
+        </div>
+
+        <nav class="admin-nav">
+            <a href="dashboard.html">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="produk.html">
+                <i class="fas fa-glasses"></i>
+                <span>Produk</span>
+            </a>
+            <a href="booking.html" class="active">
+                <i class="fas fa-calendar-check"></i>
+                <span>Booking</span>
+            </a>
+            <a href="blog-admin.html">
+                <i class="fas fa-blog"></i>
+                <span>Blog</span>
+            </a>
+            <a href="../index.html">
+                <i class="fas fa-globe"></i>
+                <span>Lihat Website</span>
+            </a>
+            <a href="#" onclick="logout()" style="margin-top: auto; color: #EF4444;">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <button class="hamburger" id="menuToggle" style="position: fixed; top: 1rem; left: 1rem; z-index: 1001;">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="admin-header">
+            <div class="admin-title">
+                <h1>Kelola Booking</h1>
+                <p>Daftar janji temu pelanggan</p>
+            </div>
+            <div class="admin-actions">
+                <select class="form-control" style="width: 180px; padding: 0.5rem 1rem;"
+                    onchange="filterBookings(this.value)">
+                    <option value="all">Semua Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="confirmed">Dikonfirmasi</option>
+                    <option value="completed">Selesai</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="admin-cards">
+            <div class="admin-card">
+                <div class="admin-card-icon orange">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>8</h3>
+                <p>Pending</p>
+            </div>
+            <div class="admin-card">
+                <div class="admin-card-icon blue">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>12</h3>
+                <p>Dikonfirmasi</p>
+            </div>
+            <div class="admin-card">
+                <div class="admin-card-icon green">
+                    <i class="fas fa-flag-checkered"></i>
+                </div>
+                <h3>45</h3>
+                <p>Selesai</p>
+            </div>
+            <div class="admin-card">
+                <div class="admin-card-icon purple">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h3>65</h3>
+                <p>Total Booking</p>
+            </div>
+        </div>
+
+        <!-- Bookings Table -->
+        <div class="admin-table">
+            <div class="admin-table-header">
+                <h3>Daftar Booking</h3>
+                <input type="text" placeholder="Cari nama/email..." class="form-control"
+                    style="width: 250px; padding: 0.5rem 1rem;">
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pelanggan</th>
+                        <th>Layanan</th>
+                        <th>Jadwal</th>
+                        <th>Kontak</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="bookingsTableBody">
+                    <!-- Bookings will be rendered here -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Detail Modal -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Detail Booking</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalContent">
+                <!-- Content will be rendered here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Tutup</button>
+                <button class="btn btn-accent" onclick="confirmBooking()">
+                    <i class="fas fa-check"></i> Konfirmasi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check login status
+        if (localStorage.getItem('adminLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        // Sample bookings data
+        let bookings = [
+            { id: 1, name: "Ahmad Santoso", email: "ahmad@email.com", phone: "081234567890", service: "Pemeriksaan Mata", date: "2025-01-20", time: "10:00", status: "pending", notes: "Pemeriksaan rutin" },
+            { id: 2, name: "Dewi Wulandari", email: "dewi@email.com", phone: "081234567891", service: "Konsultasi Style", date: "2025-01-19", time: "14:00", status: "confirmed", notes: "Mencari frame untuk wajah oval" },
+            { id: 3, name: "Budi Pratama", email: "budi@email.com", phone: "081234567892", service: "Pembuatan Lensa", date: "2025-01-18", time: "11:00", status: "completed", notes: "Lens progressive" },
+            { id: 4, name: "Siti Rahayu", email: "siti@email.com", phone: "081234567893", service: "Perbaikan Frame", date: "2025-01-17", time: "15:00", status: "pending", notes: "Frame patah di bagian temple" },
+            { id: 5, name: "Rina Kusuma", email: "rina@email.com", phone: "081234567894", service: "Pemeriksaan Mata", date: "2025-01-16", time: "09:00", status: "completed", notes: "" },
+            { id: 6, name: "Fajar Nugroho", email: "fajar@email.com", phone: "081234567895", service: "Konsultasi Style", date: "2025-01-15", time: "16:00", status: "confirmed", notes: "Kacamata untuk kerja" },
+        ];
+
+        let currentBookingId = null;
+
+        // Render bookings table
+        function renderBookings(filter = 'all') {
+            const tbody = document.getElementById('bookingsTableBody');
+            let filteredBookings = filter === 'all' ? bookings : bookings.filter(b => b.status === filter);
+
+            tbody.innerHTML = filteredBookings.map(booking => `
+        <tr>
+          <td>
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.875rem;">
+                ${booking.name.split(' ').map(n => n[0]).join('')}
+              </div>
+              <div>
+                <strong>${booking.name}</strong>
+                <p style="font-size: 0.8rem; color: var(--gray-400); margin: 0;">${booking.email}</p>
+              </div>
+            </div>
+          </td>
+          <td>${booking.service}</td>
+          <td>
+            <div>
+              <strong>${formatDate(booking.date)}</strong>
+              <p style="font-size: 0.8rem; color: var(--gray-400); margin: 0;">${booking.time} WIB</p>
+            </div>
+          </td>
+          <td>${booking.phone}</td>
+          <td>
+            <span class="status-badge ${booking.status}">
+              ${booking.status === 'pending' ? 'Pending' : booking.status === 'confirmed' ? 'Dikonfirmasi' : 'Selesai'}
+            </span>
+          </td>
+          <td>
+            <div class="table-actions">
+              <button title="Detail" onclick="viewDetail(${booking.id})"><i class="fas fa-eye"></i></button>
+              <button title="Edit" onclick="editStatus(${booking.id})"><i class="fas fa-edit"></i></button>
+              <button title="Hapus" onclick="deleteBooking(${booking.id})"><i class="fas fa-trash"></i></button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+        }
+
+        // Format date
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        // Filter bookings
+        function filterBookings(status) {
+            renderBookings(status);
+        }
+
+        // View detail
+        function viewDetail(bookingId) {
+            currentBookingId = bookingId;
+            const booking = bookings.find(b => b.id === bookingId);
+
+            if (booking) {
+                document.getElementById('modalContent').innerHTML = `
+          <div style="display: grid; gap: 1rem;">
+            <div style="display: flex; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid var(--gray-200);">
+              <span style="color: var(--gray-500);">Nama</span>
+              <strong>${booking.name}</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid var(--gray-200);">
+              <span style="color: var(--gray-500);">Email</span>
+              <strong>${booking.email}</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid var(--gray-200);">
+              <span style="color: var(--gray-500);">Telepon</span>
+              <strong>${booking.phone}</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid var(--gray-200);">
+              <span style="color: var(--gray-500);">Layanan</span>
+              <strong>${booking.service}</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid var(--gray-200);">
+              <span style="color: var(--gray-500);">Jadwal</span>
+              <strong>${formatDate(booking.date)} - ${booking.time} WIB</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid var(--gray-200);">
+              <span style="color: var(--gray-500);">Status</span>
+              <span class="status-badge ${booking.status}">
+                ${booking.status === 'pending' ? 'Pending' : booking.status === 'confirmed' ? 'Dikonfirmasi' : 'Selesai'}
+              </span>
+            </div>
+            ${booking.notes ? `
+              <div style="padding-bottom: 1rem;">
+                <span style="color: var(--gray-500); display: block; margin-bottom: 0.5rem;">Catatan:</span>
+                <p style="margin: 0;">${booking.notes}</p>
+              </div>
+            ` : ''}
+          </div>
+        `;
+                document.getElementById('detailModal').classList.add('show');
+            }
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('detailModal').classList.remove('show');
+        }
+
+        // Confirm booking
+        function confirmBooking() {
+            if (currentBookingId) {
+                const index = bookings.findIndex(b => b.id === currentBookingId);
+                if (index !== -1) {
+                    bookings[index].status = 'confirmed';
+                    renderBookings();
+                    closeModal();
+                    showToast('success', 'Booking berhasil dikonfirmasi!');
+                }
+            }
+        }
+
+        // Edit status
+        function editStatus(bookingId) {
+            const booking = bookings.find(b => b.id === bookingId);
+            if (booking) {
+                const newStatus = prompt('Pilih status baru untuk booking ini:\n\nuntuk status: pending, confirmed, completed');
+                if (['pending', 'confirmed', 'completed'].includes(newStatus)) {
+                    const index = bookings.findIndex(b => b.id === bookingId);
+                    bookings[index].status = newStatus;
+                    renderBookings();
+                    showToast('success', 'Status booking berhasil diperbarui!');
+                }
+            }
+        }
+
+        // Delete booking
+        function deleteBooking(bookingId) {
+            if (confirm('Apakah Anda yakin ingin menghapus booking ini?')) {
+                bookings = bookings.filter(b => b.id !== bookingId);
+                renderBookings();
+                showToast('success', 'Booking berhasil dihapus!');
+            }
+        }
+
+        // Toast notification
+        function showToast(type, message) {
+            const existingToast = document.querySelector('.toast');
+            if (existingToast) existingToast.remove();
+
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+        <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+        <span>${message}</span>
+      `;
+
+            document.body.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 100);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                menuToggle.classList.toggle('active');
+                sidebar.classList.toggle('active');
+            });
+        }
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem('adminLoggedIn');
+            localStorage.removeItem('adminEmail');
+            window.location.href = 'login.html';
+        }
+
+        // Initialize
+        renderBookings();
+    </script>
+</body>
+
+</html>

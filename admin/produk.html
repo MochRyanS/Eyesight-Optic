@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kelola Produk Admin Eyesight Optic">
+    <title>Kelola Produk - Admin Eyesight Optic</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="sidebar">
+        <div class="admin-logo">
+            <svg viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#2563EB" />
+                        <stop offset="100%" style="stop-color:#0EA5E9" />
+                    </linearGradient>
+                </defs>
+                <ellipse cx="25" cy="30" rx="20" ry="18" stroke="url(#logoGradient)" stroke-width="4"
+                    fill="rgba(37,99,235,0.1)" />
+                <ellipse cx="75" cy="30" rx="20" ry="18" stroke="url(#logoGradient)" stroke-width="4"
+                    fill="rgba(37,99,235,0.1)" />
+                <path d="M45 30 Q50 25 55 30" stroke="url(#logoGradient)" stroke-width="3" fill="none" />
+            </svg>
+            <span
+                style="font-weight: 700; font-size: 1.25rem; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-text-fill-color: transparent;">Eyesight Optic</span>
+        </div>
+
+        <nav class="admin-nav">
+            <a href="dashboard.html">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="produk.html" class="active">
+                <i class="fas fa-glasses"></i>
+                <span>Produk</span>
+            </a>
+            <a href="booking.html">
+                <i class="fas fa-calendar-check"></i>
+                <span>Booking</span>
+            </a>
+            <a href="blog-admin.html">
+                <i class="fas fa-blog"></i>
+                <span>Blog</span>
+            </a>
+            <a href="../index.html">
+                <i class="fas fa-globe"></i>
+                <span>Lihat Website</span>
+            </a>
+            <a href="#" onclick="logout()" style="margin-top: auto; color: #EF4444;">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <button class="hamburger" id="menuToggle" style="position: fixed; top: 1rem; left: 1rem; z-index: 1001;">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="admin-header">
+            <div class="admin-title">
+                <h1>Kelola Produk</h1>
+                <p>Tambah, edit, atau hapus produk kacamata</p>
+            </div>
+            <div class="admin-actions">
+                <button class="btn btn-primary" onclick="openModal('add')">
+                    <i class="fas fa-plus"></i> Tambah Produk
+                </button>
+            </div>
+        </div>
+
+        <!-- Products Table -->
+        <div class="admin-table">
+            <div class="admin-table-header">
+                <h3>Daftar Produk (15)</h3>
+                <input type="text" placeholder="Cari produk..." class="form-control"
+                    style="width: 250px; padding: 0.5rem 1rem;">
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Gambar</th>
+                        <th>Nama Produk</th>
+                        <th>Kategori</th>
+                        <th>Harga</th>
+                        <th>Stok</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="productsTableBody">
+                    <!-- Products will be rendered here -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Add/Edit Modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Tambah Produk</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="productForm">
+                    <div class="form-group">
+                        <label>Nama Produk *</label>
+                        <input type="text" id="productName" class="form-control" placeholder="Nama produk" required>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>Kategori *</label>
+                            <select id="productCategory" class="form-control" required>
+                                <option value="frame">Frame</option>
+                                <option value="sunglasses">Sunglasses</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Gender *</label>
+                            <select id="productGender" class="form-control" required>
+                                <option value="pria">Pria</option>
+                                <option value="wanita">Wanita</option>
+                                <option value="unisex">Unisex</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>Harga (Rp) *</label>
+                            <input type="number" id="productPrice" class="form-control" placeholder="899000" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Harga Coret (Rp)</label>
+                            <input type="number" id="productOriginalPrice" class="form-control" placeholder="1199000">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>URL Gambar</label>
+                        <input type="url" id="productImage" class="form-control" placeholder="https://...">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Deskripsi</label>
+                        <textarea id="productDescription" class="form-control" rows="3"
+                            placeholder="Deskripsi produk..."></textarea>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>Badge</label>
+                            <select id="productBadge" class="form-control">
+                                <option value="">Tidak ada</option>
+                                <option value="new">Baru</option>
+                                <option value="bestseller">Terlaris</option>
+                                <option value="sale">Diskon</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Stok</label>
+                            <input type="number" id="productStock" class="form-control" placeholder="50" value="50">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Batal</button>
+                <button class="btn btn-primary" onclick="saveProduct()">
+                    <i class="fas fa-save"></i> Simpan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check login status
+        if (localStorage.getItem('adminLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        // Sample products data
+        let products = [
+            { id: 1, name: "Classic Aviator", category: "sunglasses", gender: "pria", price: 899000, originalPrice: 1199000, image: "https://images.unsplash.com/photo-1511499767150-a48a237e00c3?w=100&h=100&fit=crop", badge: "bestseller", stock: 45 },
+            { id: 2, name: "Modern Round", category: "frame", gender: "wanita", price: 650000, originalPrice: null, image: "https://images.unsplash.com/photo-1574258495973-f260df2b4217?w=100&h=100&fit=crop", badge: "new", stock: 32 },
+            { id: 3, name: "Sport Pro", category: "sunglasses", gender: "pria", price: 1250000, originalPrice: 1500000, image: "https://images.unsplash.com/photo-1572635196237-14b3b48120ff?w=100&h=100&fit=crop", badge: "sale", stock: 28 },
+            { id: 4, name: "Elegant Cat Eye", category: "frame", gender: "wanita", price: 789000, originalPrice: null, image: "https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?w=100&h=100&fit=crop", badge: "bestseller", stock: 55 },
+            { id: 5, name: "Retro Square", category: "sunglasses", gender: "pria", price: 599000, originalPrice: 750000, image: "https://images.unsplash.com/photo-1577803645773-f96470509666?w=100&h=100&fit=crop", badge: "sale", stock: 67 },
+        ];
+
+        // Render products table
+        function renderProducts() {
+            const tbody = document.getElementById('productsTableBody');
+            tbody.innerHTML = products.map(product => `
+        <tr>
+          <td>
+            <img src="${product.image}" alt="${product.name}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+          </td>
+          <td><strong>${product.name}</strong></td>
+          <td>${product.category === 'frame' ? 'Frame' : 'Sunglasses'}</td>
+          <td>Rp ${product.price.toLocaleString('id-ID')}</td>
+          <td>${product.stock}</td>
+          <td>
+            <span class="status-badge ${product.stock > 0 ? 'completed' : 'pending'}">
+              ${product.stock > 0 ? 'Tersedia' : 'Habis'}
+            </span>
+          </td>
+          <td>
+            <div class="table-actions">
+              <button title="Edit" onclick="openModal('edit', ${product.id})"><i class="fas fa-edit"></i></button>
+              <button title="Hapus" onclick="deleteProduct(${product.id})"><i class="fas fa-trash"></i></button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+        }
+
+        // Open modal
+        function openModal(mode, productId = null) {
+            const modal = document.getElementById('productModal');
+            const title = document.getElementById('modalTitle');
+
+            if (mode === 'add') {
+                title.textContent = 'Tambah Produk';
+                document.getElementById('productForm').reset();
+                modal.dataset.mode = 'add';
+            } else {
+                title.textContent = 'Edit Produk';
+                modal.dataset.mode = 'edit';
+                modal.dataset.productId = productId;
+
+                const product = products.find(p => p.id === productId);
+                if (product) {
+                    document.getElementById('productName').value = product.name;
+                    document.getElementById('productCategory').value = product.category;
+                    document.getElementById('productGender').value = product.gender;
+                    document.getElementById('productPrice').value = product.price;
+                    document.getElementById('productOriginalPrice').value = product.originalPrice || '';
+                    document.getElementById('productImage').value = product.image;
+                    document.getElementById('productBadge').value = product.badge || '';
+                    document.getElementById('productStock').value = product.stock;
+                }
+            }
+
+            modal.classList.add('show');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('productModal').classList.remove('show');
+        }
+
+        // Save product
+        function saveProduct() {
+            const modal = document.getElementById('productModal');
+            const mode = modal.dataset.mode;
+
+            const productData = {
+                name: document.getElementById('productName').value,
+                category: document.getElementById('productCategory').value,
+                gender: document.getElementById('productGender').value,
+                price: parseInt(document.getElementById('productPrice').value),
+                originalPrice: document.getElementById('productOriginalPrice').value ? parseInt(document.getElementById('productOriginalPrice').value) : null,
+                image: document.getElementById('productImage').value || 'https://images.unsplash.com/photo-1511499767150-a48a237e00c3?w=100&h=100&fit=crop',
+                badge: document.getElementById('productBadge').value,
+                stock: parseInt(document.getElementById('productStock').value) || 50
+            };
+
+            if (mode === 'add') {
+                productData.id = products.length + 1;
+                products.push(productData);
+                showToast('success', 'Produk berhasil ditambahkan!');
+            } else {
+                const productId = parseInt(modal.dataset.productId);
+                const index = products.findIndex(p => p.id === productId);
+                if (index !== -1) {
+                    products[index] = { ...products[index], ...productData };
+                }
+                showToast('success', 'Produk berhasil diperbarui!');
+            }
+
+            renderProducts();
+            closeModal();
+        }
+
+        // Delete product
+        function deleteProduct(productId) {
+            if (confirm('Apakah Anda yakin ingin menghapus produk ini?')) {
+                products = products.filter(p => p.id !== productId);
+                renderProducts();
+                showToast('success', 'Produk berhasil dihapus!');
+            }
+        }
+
+        // Toast notification
+        function showToast(type, message) {
+            const existingToast = document.querySelector('.toast');
+            if (existingToast) existingToast.remove();
+
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+        <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+        <span>${message}</span>
+      `;
+
+            document.body.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 100);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                menuToggle.classList.toggle('active');
+                sidebar.classList.toggle('active');
+            });
+        }
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem('adminLoggedIn');
+            localStorage.removeItem('adminEmail');
+            window.location.href = 'login.html';
+        }
+
+        // Initialize
+        renderProducts();
+    </script>
+</body>
+
+</html>
